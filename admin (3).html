@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiries admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0C0C12; --chalk:#FFF4EA; --ink:#14110F; --sun:#FFC857; --orange:#FF6B1A; --line:rgba(20,17,15,0.14);}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{overflow-x:hidden; max-width:100%;}
+  body{font-family:'Figtree',sans-serif; background:var(--chalk); color:var(--ink);}
+  h1{font-family:'Bricolage Grotesque',sans-serif; font-weight:800;}
+  .wrap{max-width:1100px; margin:0 auto; padding:24px 20px;}
+  #login{min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--navy);}
+  .box{background:#fff; padding:36px; border-radius:14px; width:100%; max-width:340px; margin:20px;}
+  .box h1{font-size:1.4rem; margin-bottom:6px;}
+  .box p{font-size:.9rem; opacity:.7; margin-bottom:18px;}
+  input{width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:8px; font-size:1rem; font-family:inherit; margin-bottom:12px;}
+  .go{width:100%; padding:12px; background:var(--orange); color:var(--navy); border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer;}
+  #err{color:#B3261E; font-size:.85rem; display:none; margin-top:10px;}
+  #dash{display:none;}
+  header{background:var(--navy); color:#fff;}
+  header .wrap{display:flex; justify-content:space-between; align-items:center; padding-top:16px; padding-bottom:16px;}
+  header h1{font-size:1.25rem; color:#fff;}
+  header button{background:transparent; border:1px solid rgba(255,255,255,.5); color:#fff; padding:8px 14px; border-radius:8px; cursor:pointer;}
+  .bar{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+  .bar input{width:auto; min-width:220px; margin:0;}
+  .refresh{background:var(--sun); border:none; padding:10px 16px; border-radius:8px; font-weight:600; cursor:pointer;}
+  #status{font-size:.85rem; opacity:.7; margin-bottom:12px;}
+  .tw{overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:10px;}
+  table{border-collapse:collapse; width:100%; min-width:900px; font-size:.9rem;}
+  th,td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; vertical-align:top;}
+  th{background:var(--ink); color:#fff;}
+  td.long{white-space:normal; min-width:200px;}
+  tr:last-child td{border-bottom:none;}
+  .acts{display:flex; gap:6px;}
+  .a{padding:6px 10px; border-radius:6px; color:#fff; text-decoration:none; font-size:.82rem; font-weight:600;}
+  .a.call{background:var(--navy);} .a.wa{background:var(--sun); color:var(--ink);} .a.mail{background:#555;}
+  .empty{padding:36px; text-align:center; opacity:.6;}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="box">
+    <h1>Admin</h1>
+    <p>Enter the password to view enquiries.</p>
+    <input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter') check()">
+    <button class="go" onclick="check()">Enter</button>
+    <p id="err">Wrong password. Try again.</p>
+  </div>
+</div>
+
+<div id="dash">
+  <header><div class="wrap"><h1>Enquiries</h1><button onclick="logout()">Log out</button></div></header>
+  <div class="wrap">
+    <div class="bar">
+      <input type="text" id="q" placeholder="Search name, business, service..." oninput="render()">
+      <button class="refresh" onclick="load()">Refresh</button>
+    </div>
+    <div id="status">Loading...</div>
+    <div class="tw">
+      <table id="t" style="display:none;"><thead><tr id="h"></tr></thead><tbody id="b"></tbody></table>
+      <div class="empty" id="e" style="display:none;">No enquiries yet.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PASSWORD = "change-this-password";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuRUmnCYkMPC_wRCpeAzsRB6m-Whqm5qyYFYQTQt5Q5l417_lF4BO1MAN-ymLusrJI/exec";
+  let rows = [];
+
+  function check(){
+    if(document.getElementById('pw').value === ADMIN_PASSWORD){ sessionStorage.setItem('ok','1'); open_(); }
+    else document.getElementById('err').style.display = 'block';
+  }
+  function logout(){ sessionStorage.removeItem('ok'); location.reload(); }
+  function open_(){ document.getElementById('login').style.display='none'; document.getElementById('dash').style.display='block'; load(); }
+
+  function load(){
+    const s = document.getElementById('status');
+    s.textContent = 'Loading...';
+    fetch(SCRIPT_URL + '?t=' + Date.now()).then(function(r){ return r.text(); }).then(function(txt){
+      var d = null; try { d = JSON.parse(txt); } catch(e) {}
+      if(d === null){
+        s.textContent = 'Google did not send the enquiry data. In Apps Script open Deploy > Manage deployments > pencil, set "Who has access" to Anyone, choose New version, click Deploy, then press Refresh.';
+        return;
+      }
+      if(!Array.isArray(d)){ s.textContent = 'The script reported an error: ' + (d.message || 'unknown') + '. Check that SHEET_ID in the script is only the sheet ID.'; return; }
+      rows = d;
+      const n = Math.max(rows.length - 1, 0);
+      s.textContent = n + (n === 1 ? ' enquiry' : ' enquiries') + ', updated ' + new Date().toLocaleTimeString();
+      render();
+    }).catch(function(){
+      s.textContent = 'Could not reach the script. Check your internet and press Refresh. If it keeps failing, the script link in this file is wrong or its access is not set to Anyone.';
+    });
+  }
+
+  function render(){
+    const t = document.getElementById('t'), e = document.getElementById('e');
+    const h = document.getElementById('h'), b = document.getElementById('b');
+    h.innerHTML = ''; b.innerHTML = '';
+    if(rows.length < 2){ t.style.display='none'; e.style.display='block'; return; }
+    const head = rows[0].map(x => String(x || ''));
+    const q = document.getElementById('q').value.toLowerCase();
+    let data = rows.slice(1).reverse();
+    if(q) data = data.filter(r => r.join(' ').toLowerCase().includes(q));
+    head.concat(['Contact']).forEach(x => { const th = document.createElement('th'); th.textContent = x; h.appendChild(th); });
+    if(!data.length){ t.style.display='none'; e.style.display='block'; e.textContent='No matching enquiries.'; return; }
+    t.style.display='table'; e.style.display='none';
+    const idx = n => head.findIndex(x => x.toLowerCase() === n);
+    const iP = idx('phone'), iE = idx('email');
+    data.forEach(r => {
+      const tr = document.createElement('tr');
+      r.forEach((c,i) => {
+        const td = document.createElement('td');
+        if(head[i].toLowerCase() === 'message') td.className = 'long';
+        td.textContent = c; tr.appendChild(td);
+      });
+      const td = document.createElement('td'); td.className = 'acts';
+      const ph = iP > -1 ? String(r[iP] || '') : '', em = iE > -1 ? String(r[iE] || '') : '';
+      if(ph){
+        const c = document.createElement('a'); c.className='a call'; c.href='tel:'+ph.replace(/\s/g,''); c.textContent='Call'; td.appendChild(c);
+        const w = document.createElement('a'); w.className='a wa'; w.target='_blank'; w.rel='noopener'; w.href='https://wa.me/'+ph.replace(/\D/g,''); w.textContent='WhatsApp'; td.appendChild(w);
+      }
+      if(em){ const m = document.createElement('a'); m.className='a mail'; m.href='mailto:'+em; m.textContent='Email'; td.appendChild(m); }
+      tr.appendChild(td); b.appendChild(tr);
+    });
+  }
+  if(sessionStorage.getItem('ok') === '1') open_();
+</script>
+</body>
+</html>
