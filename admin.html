@@ -57,7 +57,7 @@
   <div class="wrap">
     <div class="bar">
       <input type="text" id="q" placeholder="Search name, business, service..." oninput="render()">
-      <button class="refresh" onclick="load()">Refresh</button>
+      <button class="refresh" onclick="load(false)">Refresh</button>
     </div>
     <div id="status">Loading...</div>
     <div class="tw">
@@ -68,33 +68,35 @@
 </div>
 
 <script>
-  const ADMIN_PASSWORD = "change-this-password";
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuRUmnCYkMPC_wRCpeAzsRB6m-Whqm5qyYFYQTQt5Q5l417_lF4BO1MAN-ymLusrJI/exec";
-  let rows = [];
+  // Paste the Web app URL (ending in /exec) of the script in the web.broooenquries@gmail.com account
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbws1b6ROBc8249o788kwwlMV-G6cF6TnTCrlx8vrejJktoFT-XBF0ehPmGrhcG5VOgSsQ/exec";
+  let rows = [], KEY = sessionStorage.getItem('key') || '';
 
-  function check(){
-    if(document.getElementById('pw').value === ADMIN_PASSWORD){ sessionStorage.setItem('ok','1'); open_(); }
-    else document.getElementById('err').style.display = 'block';
-  }
-  function logout(){ sessionStorage.removeItem('ok'); location.reload(); }
-  function open_(){ document.getElementById('login').style.display='none'; document.getElementById('dash').style.display='block'; load(); }
+  function check(){ KEY = document.getElementById('pw').value; load(true); }
+  function logout(){ sessionStorage.removeItem('key'); location.reload(); }
+  function showDash(){ document.getElementById('login').style.display='none'; document.getElementById('dash').style.display='block'; }
 
-  function load(){
-    const s = document.getElementById('status');
+  function load(fromLogin){
+    const s = document.getElementById('status'), err = document.getElementById('err');
     s.textContent = 'Loading...';
-    fetch(SCRIPT_URL + '?t=' + Date.now()).then(function(r){ return r.text(); }).then(function(txt){
+    if(SCRIPT_URL.indexOf('PASTE_') === 0){ err.textContent = 'The script link is not set in this file yet.'; err.style.display='block'; return; }
+    fetch(SCRIPT_URL + '?key=' + encodeURIComponent(KEY) + '&t=' + Date.now()).then(function(r){ return r.text(); }).then(function(txt){
       var d = null; try { d = JSON.parse(txt); } catch(e) {}
       if(d === null){
-        s.textContent = 'Google did not send the enquiry data. In Apps Script open Deploy > Manage deployments > pencil, set "Who has access" to Anyone, choose New version, click Deploy, then press Refresh.';
-        return;
+        err.textContent = 'Google did not send the data. In Apps Script open Deploy > Manage deployments > pencil, set "Who has access" to Anyone, choose New version, click Deploy, then try again.';
+        err.style.display = 'block'; s.textContent = ''; return;
       }
-      if(!Array.isArray(d)){ s.textContent = 'The script reported an error: ' + (d.message || 'unknown') + '. Check that SHEET_ID in the script is only the sheet ID.'; return; }
+      if(!Array.isArray(d)){
+        if(d.status === 'denied'){ sessionStorage.removeItem('key'); err.textContent = 'Wrong password. Try again.'; err.style.display='block'; s.textContent=''; return; }
+        err.textContent = 'The script reported an error: ' + (d.message || 'unknown'); err.style.display='block'; s.textContent=''; return;
+      }
+      sessionStorage.setItem('key', KEY); showDash();
       rows = d;
       const n = Math.max(rows.length - 1, 0);
       s.textContent = n + (n === 1 ? ' enquiry' : ' enquiries') + ', updated ' + new Date().toLocaleTimeString();
       render();
     }).catch(function(){
-      s.textContent = 'Could not reach the script. Check your internet and press Refresh. If it keeps failing, the script link in this file is wrong or its access is not set to Anyone.';
+      err.textContent = 'Could not reach the script. Check your internet and try again.'; err.style.display='block'; s.textContent = '';
     });
   }
 
@@ -117,6 +119,7 @@
       r.forEach((c,i) => {
         const td = document.createElement('td');
         if(head[i].toLowerCase() === 'message') td.className = 'long';
+        if(head[i].toLowerCase() === 'date' && !isNaN(Date.parse(c))) c = new Date(c).toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
         td.textContent = c; tr.appendChild(td);
       });
       const td = document.createElement('td'); td.className = 'acts';
@@ -129,7 +132,7 @@
       tr.appendChild(td); b.appendChild(tr);
     });
   }
-  if(sessionStorage.getItem('ok') === '1') open_();
+  if(KEY) load(true);
 </script>
 </body>
 </html>
