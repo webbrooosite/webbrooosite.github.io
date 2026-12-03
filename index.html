@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="theme-color" content="#0C0C12">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YOUR STUDIO — Websites for businesses, colleges and institutions</title>
-<meta name="description" content="YOUR STUDIO builds websites for businesses, colleges and institutions, and online stores. We also automate repetitive work, make AI videos for ads and social media, and run advertising. Tell us what you need and get a plan and price.">
-<meta property="og:title" content="YOUR STUDIO — Websites for businesses, colleges and institutions">
+<title>web.brooo studio — Websites for businesses, colleges and institutions</title>
+<meta name="description" content="web.brooo studio builds websites for businesses, colleges and institutions, and online stores. We also automate repetitive work, make AI videos for ads and social media, and run advertising. Tell us what you need and get a plan and price.">
+<meta property="og:title" content="web.brooo studio — Websites for businesses, colleges and institutions">
 <meta property="og:description" content="Websites for businesses and colleges, online stores, automation, AI videos and ads. Send an enquiry and get a plan and price.">
 <meta property="og:type" content="website">
 <script>document.documentElement.className="js"</script>
@@ -284,16 +284,20 @@
     .bg i,.fl1,.fl2,.fl3,.rings circle,.btn-sun::after{animation:none !important;}
     .tick-track{animation-duration:55s;}
   }
+  /* ===== Enquiry flow ===== */
+  .steps.flow{grid-template-columns:repeat(4,1fr);}
+  .flow-cta{margin-top:40px;}
+  @media(max-width:860px){.steps.flow{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><span>YOUR STUDIO</span><i></i></div>
+<div id="loader" aria-hidden="true"><span>web.brooo studio</span><i></i></div>
 <div id="prog"></div>
 <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 
 <header>
   <div class="nav">
-    <a href="#top" class="brand">YOUR STUDIO</a>
+    <a href="#top" class="brand">web.brooo studio</a>
     <a href="#enquire" class="btn btn-sun">Start a project</a>
   </div>
 </header>
@@ -304,12 +308,12 @@
     <div class="wrap hero-grid">
       <div>
         <h1 id="h1"><span class="ln" id="h1a">You bring the idea.</span> <span class="ln acc" id="h1b">We bring the plan.</span></h1>
-        <p class="sub">Reach out, we meet and discuss, then we design, build and automate it. Websites, online stores, AI videos and ads for businesses, colleges and institutions.</p>
+        <p class="sub">Reach out, we meet and discuss, then we design, build and automate it. Websites, apps, online stores, AI videos and ads for businesses, colleges and institutions.</p>
         <div class="ctas">
           <a href="#enquire" class="btn btn-sun">Start your project</a>
-          <a href="#" class="btn btn-ghost js-wa">Chat on WhatsApp</a>
+          <a href="#" class="btn btn-ghost js-mail">Email us</a>
         </div>
-        <div class="tags"><span>Websites</span><span>Online stores</span><span>Automation</span><span>AI video</span><span>Ads</span></div>
+        <div class="tags"><span>Websites</span><span>Apps</span><span>Online stores</span><span>Automation</span><span>AI video</span><span>Ads</span></div>
       </div>
       <svg class="collage" viewBox="0 0 460 370" role="img" aria-label="Illustration of a college website, a store on a phone and a video">
           <g class="fl1">
@@ -347,9 +351,29 @@
 
   <div class="tick" aria-hidden="true"><div class="tick-track"><span>Business websites</span><span>College and school websites</span><span>Online stores</span><span>Business automation</span><span>AI video for ads</span><span>Social media ads</span><span>Business websites</span><span>College and school websites</span><span>Online stores</span><span>Business automation</span><span>AI video for ads</span><span>Social media ads</span></div></div>
 
+  <section id="unique">
+    <div class="wrap">
+      <div class="head rv"><h2>Not just a website. A way to follow up every enquiry.</h2><p>We connect your website, ads and automation, so your team spends less time on manual work.</p></div>
+      <ol class="steps flow">
+        <li class="rv"><span class="stepno">1</span><h3>Visitors find you</h3><p>A reel, ad or search brings people to your website.</p></li>
+        <li class="rv"><span class="stepno">2</span><h3>They send an enquiry</h3><p>A simple form, easy to use on a phone.</p></li>
+        <li class="rv"><span class="stepno">3</span><h3>They get a quick reply</h3><p>We can set up an automatic message, so they know you received it.</p></li>
+        <li class="rv"><span class="stepno">4</span><h3>You keep track</h3><p>Enquiry details go to your sheet, ready for you to follow up.</p></li>
+      </ol>
+      <h3 class="rv" style="margin:56px 0 20px;font-size:1.5rem">What makes web.brooo studio different</h3>
+      <div class="cards two">
+        <div class="card rv"><h3>One team does everything</h3><p>Website, apps, online store, automation, AI videos and ads, so you don’t have to find five different people.</p></div>
+        <div class="card rv"><h3>Every enquiry gets an answer</h3><p>Every enquiry is saved to your sheet, and visitors can get an automatic reply once it is set up.</p></div>
+        <div class="card rv"><h3>You know the plan and price first</h3><p>We share a clear plan and price before any work starts.</p></div>
+        <div class="card rv"><h3>We save your team’s time</h3><p>We can automate most of the work that wastes time, so you can focus on your business.</p></div>
+      </div>
+      <p class="flow-cta rv"><a href="#enquire" class="btn btn-sun">Set this up for my business</a></p>
+    </div>
+  </section>
+
   <section class="work" id="work">
     <div class="wrap">
-      <div class="head rv"><h2>Our work</h2><p>A live project and sample concepts of what we build. Swipe or use the arrows to see more.</p></div>
+      <div class="head rv"><h2>Our work</h2><p>A recent project and sample concepts of what we build. Swipe or use the arrows to see more.</p></div>
       <div class="car-ctl"><button type="button" id="prevBtn" aria-label="Previous project">&#8249;</button><button type="button" id="nextBtn" aria-label="Next project">&#8250;</button></div>
     </div>
     <div class="car" id="car" tabindex="0" aria-label="Our work"></div>
@@ -375,6 +399,7 @@
               <button type="button" class="opt" aria-pressed="false" data-v="Website" data-l="Business website">Business website</button>
               <button type="button" class="opt" aria-pressed="false" data-v="Large / institutional website" data-l="College or large website">College or large website</button>
               <button type="button" class="opt" aria-pressed="false" data-v="Online store" data-l="Online store">Online store</button>
+              <button type="button" class="opt" aria-pressed="false" data-v="Apps" data-l="Apps">Apps</button>
               <button type="button" class="opt" aria-pressed="false" data-v="Automation" data-l="Automation">Automation</button>
               <button type="button" class="opt" aria-pressed="false" data-v="AI video" data-l="AI video">AI video</button>
               <button type="button" class="opt" aria-pressed="false" data-v="Ads" data-l="Ads">Ads</button>
@@ -414,7 +439,7 @@
     <div class="wrap">
       <div class="head rv"><h2>Projects of any size</h2><p>The same team and the same care, whether it is a shop or a campus.</p></div>
       <div class="cards two">
-        <div class="card rv rv-l"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9"/></svg></div><h3>Business websites</h3><p>Quick to launch. Clear pages, an enquiry form and a design that suits your brand.</p></div>
+        <div class="card rv rv-l"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9"/></svg></div><h3>Business websites</h3><p>Clear pages, an enquiry form and a design that suits your brand.</p></div>
         <div class="card rv rv-r"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></div><h3>Large and institutional websites</h3><p>For colleges, schools, hospitals and organisations. Many pages and departments, admissions, notices, galleries, and content your own staff can update.</p></div>
       </div>
     </div>
@@ -424,7 +449,7 @@
     <div class="wrap">
       <div class="head rv"><h2>How it works</h2><p>No jargon and no surprises. You know the plan and the price before we start.</p></div>
       <ol class="steps">
-        <li class="rv"><span class="stepno">1</span><h3>You reach out</h3><p>Send the form below or message us on WhatsApp. A few details are enough.</p></li>
+        <li class="rv"><span class="stepno">1</span><h3>You reach out</h3><p>Send the form below or email us. A few details are enough.</p></li>
         <li class="rv"><span class="stepno">2</span><h3>We meet and plan</h3><p>We talk through your idea together, then share a clear plan, timeline and price.</p></li>
         <li class="rv"><span class="stepno">3</span><h3>We build it with you</h3><p>We design, build and automate it. You review the work, then it goes live.</p></li>
       </ol>
@@ -448,9 +473,8 @@
         <div class="head" style="margin-bottom:0;"><h2>Start your project</h2>
         <p>Tell us what you need. We reply with a plan and price, usually within a day.</p></div>
         <div class="contact-links">
-          <a href="#" class="js-wa">WhatsApp us <span>Chat now</span></a>
           <a href="#" class="js-mail">Email us <span>Write to us</span></a>
-          <a href="#" class="js-call">Call us <span>Tap to call</span></a>
+          <a href="https://www.instagram.com/web.broo/" target="_blank" rel="noopener">Instagram <span>@web.broo</span></a>
         </div>
       </div>
 
@@ -458,7 +482,7 @@
         <label class="lbl" for="fName">Your name</label>
         <input type="text" id="fName" placeholder="Full name" required>
 
-        <label class="lbl" for="fPhone">Phone or WhatsApp number</label>
+        <label class="lbl" for="fPhone">Phone number</label>
         <div class="row">
           <select id="fCode" aria-label="Country code">
             <option value="+91" selected>+91</option>
@@ -474,25 +498,27 @@
           <input type="tel" id="fPhone" placeholder="Phone number" required>
         </div>
 
-        <label class="lbl" for="fEmail">Email (optional)</label>
-        <input type="email" id="fEmail" placeholder="you@example.com">
+        <label class="lbl" for="fEmail">Email</label>
+        <input type="email" id="fEmail" placeholder="you@example.com" required>
 
-        <label class="lbl" for="fBiz">Business name or website (optional)</label>
-        <input type="text" id="fBiz" placeholder="e.g. Sri Sai Sweets">
+        <label class="lbl" for="fBiz">Business name or website</label>
+        <input type="text" id="fBiz" placeholder="e.g. Sri Sai Sweets" required>
 
         <span class="lbl">What do you need?</span>
         <div class="chips" id="chips">
           <label class="chip"><input type="checkbox" name="svc" value="Website"><span>Website</span></label>
           <label class="chip"><input type="checkbox" name="svc" value="Large / institutional website"><span>Large or college website</span></label>
           <label class="chip"><input type="checkbox" name="svc" value="Online store"><span>Online store</span></label>
+          <label class="chip"><input type="checkbox" name="svc" value="Apps"><span>Apps</span></label>
           <label class="chip"><input type="checkbox" name="svc" value="Automation"><span>Automation</span></label>
           <label class="chip"><input type="checkbox" name="svc" value="AI video"><span>AI video</span></label>
           <label class="chip"><input type="checkbox" name="svc" value="Ads"><span>Ads</span></label>
         </div>
 
         <label class="lbl" for="fBudget">Budget</label>
-        <select id="fBudget">
-          <option value="Not sure yet" selected>Not sure yet</option>
+        <select id="fBudget" required>
+          <option value="" selected disabled>Select your budget</option>
+          <option value="Not sure yet">Not sure yet</option>
           <option value="Under ₹25,000">Under ₹25,000</option>
           <option value="₹25,000 to ₹50,000">₹25,000 to ₹50,000</option>
           <option value="₹50,000 to ₹1 lakh">₹50,000 to ₹1 lakh</option>
@@ -501,25 +527,26 @@
         </select>
 
         <label class="lbl" for="fTime">How soon do you need it?</label>
-        <select id="fTime">
-          <option value="Not decided" selected>Not decided</option>
+        <select id="fTime" required>
+          <option value="" selected disabled>Select a timeline</option>
+          <option value="Not decided">Not decided</option>
           <option value="As soon as possible">As soon as possible</option>
           <option value="Within a month">Within a month</option>
           <option value="In 1 to 3 months">In 1 to 3 months</option>
           <option value="Just exploring">Just exploring</option>
         </select>
 
-        <label class="lbl" for="fMsg">Anything else we should know?</label>
-        <textarea id="fMsg" placeholder="Your goals, deadline, examples you like"></textarea>
+        <label class="lbl" for="fMsg">Tell us about your project</label>
+        <textarea id="fMsg" placeholder="Your goals, deadline, examples you like" required></textarea>
 
         <button type="submit" class="btn btn-sun" id="sendBtn">Send project details</button>
-        <p class="note" id="formNote">We reply on WhatsApp or phone, usually within a day.</p>
+        <p class="note" id="formNote">We reply by email. We use your details only to respond to your enquiry.</p>
 
         <div class="ok" id="okPanel">
           <div class="tick"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27l8 8 15-17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <h3>Thank you, <span id="okName"></span>!</h3>
           <p>We have your details and will contact you soon with a plan and price.</p>
-          <a href="#" class="btn btn-sun js-wa">Message us on WhatsApp</a>
+          <a href="#" class="btn btn-sun js-mail">Email us</a>
           <button type="button" class="again" id="againBtn">Send another enquiry</button>
         </div>
       </form>
@@ -529,61 +556,64 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> YOUR STUDIO</span>
-    <span>Websites for businesses and institutions, online stores, automation, AI video and advertising</span>
+    <span>© <span id="year"></span> web.brooo studio</span>
+    <span><a href="https://www.instagram.com/web.broo/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Instagram @web.broo</a> · Websites for businesses and institutions, apps, online stores, automation, AI video and advertising</span>
   </div>
 </footer>
 
 <div class="sticky">
-  <a href="#" class="wa js-wa">WhatsApp</a>
+  <a href="#" class="wa js-mail">Email us</a>
   <a href="#enquire" class="eq">Start project</a>
 </div>
 
 <script>
   // ===== EDIT THESE =====
-  const _n = ['91', '89198', '88584'];   // number kept in pieces so it never appears as plain text
-  const WHATSAPP = _n.join('');            // used for the WhatsApp buttons
-  const PHONE    = '+' + _n.join('');      // used for tap-to-call
-  const EMAIL    = "webbrooo123@gmail.com";
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxuRUmnCYkMPC_wRCpeAzsRB6m-Whqm5qyYFYQTQt5Q5l417_lF4BO1MAN-ymLusrJI/exec";
+  const EMAIL    = "web.broooenquries@gmail.com";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbws1b6ROBc8249o788kwwlMV-G6cF6TnTCrlx8vrejJktoFT-XBF0ehPmGrhcG5VOgSsQ/exec";
   // ======================
 
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.querySelectorAll('.js-wa').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP; a.target = '_blank'; a.rel = 'noopener'; });
-  document.querySelectorAll('.js-mail').forEach(a => a.href = 'mailto:' + EMAIL);
-  document.querySelectorAll('.js-call').forEach(a => a.href = 'tel:' + PHONE);
+  document.querySelectorAll('.js-mail').forEach(a => {
+    a.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent('Website enquiry');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
 
   // Service switcher
   const SERVICES = [
     { key:'Website', tab:'Website', title:'A website that brings in enquiries',
       text:'A fast, mobile-friendly site that shows what you offer and sends enquiries straight to your phone.',
-      list:['Pages for your services, about and contact','Works on every phone','Set up so Google can find you'],
+      list:['Pages for your services, about and contact','Works on every phone','Basic Google search setup'],
       good:'Good for shops, clinics, consultants and local services.' },
     { key:'Large / institutional website', tab:'Large sites', title:'Large websites for colleges and institutions',
       text:'Multi-page websites with proper structure, built for organisations with many departments, programmes and audiences.',
       list:['Admissions, courses, faculty, notices and events','A gallery, downloads and contact for each department','Easy for your staff to update without a developer'],
       good:'Good for colleges, schools, coaching institutes, hospitals, NGOs and companies.' },
+    { key:'Apps', tab:'Apps', title:'Apps for your business',
+      text:'Mobile and web apps built around how your business works, such as booking, ordering or customer accounts.',
+      list:['Planned with you before we build','Designed to work well on phones','You review it before it goes live'],
+      good:'Good for businesses with a specific idea or process to put in an app.' },
     { key:'Online store', tab:'Online store', title:'Sell your products online',
       text:'A store with your catalogue, cart and checkout, so customers can order without calling you.',
       list:['Product pages with photos and prices','Simple ordering and payment options','Easy for you to add and edit products'],
       good:'Good for shops, home brands and anyone selling products.' },
     { key:'Automation', tab:'Automation', title:'Automate the work you repeat',
       text:'Tell us the repetitive job and we set it up to run on its own, so you save time and avoid mistakes.',
-      list:['Replies, reminders and alerts on WhatsApp or email','Leads and form data sent straight to your sheet or tools','Reports, invoices and data entry done automatically'],
+      list:['Replies, reminders and alerts by email','Leads and form data sent straight to your sheet or tools','Reports, invoices and data entry done automatically'],
       good:'Good for shops, institutions, agencies and any team with repeat tasks.' },
     { key:'AI video', tab:'AI video', title:'Videos for reels and ads',
       text:'Short AI-made videos for Instagram, YouTube and ads. No camera crew or studio needed.',
-      list:['Script, visuals and voice-over','Sized for reels, shorts and ads','Changes included until you approve'],
+      list:['Script, visuals and voice-over','Sized for reels, shorts and ads','Changes included before you approve'],
       good:'Good for product launches, offers and festival promotions.' },
     { key:'Ads', tab:'Ads', title:'Ads that send people to you',
-      text:'Ads on Instagram, Facebook and Google that lead people to your WhatsApp or website.',
-      list:['Ad creatives and targeting','Set up and managed for you','A simple report of what worked'],
-      good:'Good for businesses that want more calls and orders now.' }
+      text:'Ads on Instagram, Facebook and Google that lead people to your website.',
+      list:['Ad creatives and targeting','Set up and managed for you','A simple performance report'],
+      good:'Good for businesses that want to promote an offer or reach new customers.' }
   ];
   const ART = {
     'Website': '<svg viewBox="0 0 320 110" role="img" aria-label="Website illustration"><rect x="50" y="8" width="220" height="94" rx="8" fill="#fff" stroke="#14110F" stroke-width="2"/><path d="M50 30h220" stroke="#14110F" stroke-width="2"/><circle cx="64" cy="19" r="3" fill="#14110F"/><circle cx="75" cy="19" r="3" fill="#14110F"/><circle cx="86" cy="19" r="3" fill="#14110F"/><rect x="66" y="42" width="96" height="10" rx="3" fill="#FF6B1A"/><rect x="66" y="58" width="70" height="6" rx="3" fill="#14110F" opacity=".25"/><rect x="66" y="70" width="84" height="6" rx="3" fill="#14110F" opacity=".25"/><rect x="66" y="84" width="40" height="10" rx="3" fill="#FF6B1A"/><rect x="184" y="42" width="70" height="52" rx="5" fill="#FFE3CC" stroke="#14110F" stroke-width="2"/></svg>',
     'Large / institutional website': '<svg viewBox="0 0 320 110" role="img" aria-label="College building illustration"><path d="M160 8L62 40h196z" fill="#FF6B1A" stroke="#14110F" stroke-width="2" stroke-linejoin="round"/><g fill="#fff" stroke="#14110F" stroke-width="2"><rect x="80" y="46" width="14" height="42"/><rect x="112" y="46" width="14" height="42"/><rect x="144" y="46" width="14" height="42"/><rect x="176" y="46" width="14" height="42"/><rect x="208" y="46" width="14" height="42"/><rect x="226" y="46" width="0" height="0"/></g><rect x="62" y="90" width="196" height="12" rx="2" fill="#fff" stroke="#14110F" stroke-width="2"/><rect x="264" y="52" width="40" height="30" rx="4" fill="#FFE3CC" stroke="#14110F" stroke-width="2"/><rect x="16" y="52" width="40" height="30" rx="4" fill="#FFE3CC" stroke="#14110F" stroke-width="2"/></svg>',
     'Online store': '<svg viewBox="0 0 320 110" role="img" aria-label="Online store illustration"><path d="M135 38c0-14 8-22 25-22s25 8 25 22" fill="none" stroke="#14110F" stroke-width="3"/><rect x="118" y="36" width="84" height="66" rx="8" fill="#FF6B1A" stroke="#14110F" stroke-width="2"/><circle cx="143" cy="52" r="3" fill="#fff"/><circle cx="177" cy="52" r="3" fill="#fff"/><rect x="26" y="40" width="70" height="58" rx="6" fill="#fff" stroke="#14110F" stroke-width="2"/><rect x="36" y="50" width="50" height="26" rx="3" fill="#FFE3CC"/><rect x="36" y="82" width="30" height="6" rx="3" fill="#14110F" opacity=".3"/><rect x="224" y="40" width="70" height="58" rx="6" fill="#fff" stroke="#14110F" stroke-width="2"/><rect x="234" y="50" width="50" height="26" rx="3" fill="#FFE3CC"/><rect x="234" y="82" width="30" height="6" rx="3" fill="#14110F" opacity=".3"/></svg>',
+    'Apps': '<svg viewBox="0 0 320 110" role="img" aria-label="Website and app illustration"><rect x="62" y="30" width="108" height="72" rx="7" fill="#fff" stroke="#14110F" stroke-width="2"/><path d="M62 46h108" stroke="#14110F" stroke-width="2"/><rect x="74" y="56" width="56" height="9" rx="3" fill="#FF6B1A"/><rect x="74" y="72" width="76" height="6" rx="3" fill="#14110F" opacity=".25"/><rect x="74" y="85" width="34" height="9" rx="3" fill="#FFC857"/><rect x="196" y="6" width="58" height="100" rx="11" fill="#14110F"/><rect x="201" y="15" width="48" height="82" rx="5" fill="#fff"/><g fill="#FF6B1A"><rect x="207" y="23" width="15" height="15" rx="4"/><rect x="228" y="44" width="15" height="15" rx="4"/></g><g fill="#FFC857"><rect x="228" y="23" width="15" height="15" rx="4"/><rect x="207" y="44" width="15" height="15" rx="4"/></g><rect x="207" y="76" width="36" height="12" rx="5" fill="#FF6B1A"/></svg>',
     'AI video': '<svg viewBox="0 0 320 110" role="img" aria-label="Video illustration"><rect x="56" y="8" width="208" height="76" rx="10" fill="#fff" stroke="#14110F" stroke-width="2"/><path d="M148 30v32l28-16z" fill="#FF6B1A" stroke="#14110F" stroke-width="2" stroke-linejoin="round"/><rect x="56" y="94" width="208" height="8" rx="4" fill="#fff" stroke="#14110F" stroke-width="2"/><rect x="56" y="94" width="96" height="8" rx="4" fill="#FF6B1A" stroke="#14110F" stroke-width="2"/></svg>',
     'Ads': '<svg viewBox="0 0 320 110" role="img" aria-label="Advertising illustration"><path d="M96 46l78-28v76l-78-28z" fill="#FF6B1A" stroke="#14110F" stroke-width="2" stroke-linejoin="round"/><rect x="78" y="46" width="20" height="20" rx="3" fill="#fff" stroke="#14110F" stroke-width="2"/><path d="M190 40c10 8 10 22 0 30M204 30c16 14 16 40 0 54" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round"/><rect x="236" y="28" width="56" height="50" rx="6" fill="#fff" stroke="#14110F" stroke-width="2"/><rect x="244" y="36" width="24" height="8" rx="3" fill="#FFE3CC"/><rect x="244" y="52" width="40" height="6" rx="3" fill="#14110F" opacity=".25"/><rect x="244" y="64" width="28" height="6" rx="3" fill="#14110F" opacity=".25"/></svg>',
     'Automation': '<svg viewBox="0 0 320 110" role="img" aria-label="Automation illustration"><rect x="22" y="30" width="72" height="50" rx="12" fill="#fff" stroke="#14110F" stroke-width="2"/><path d="M62 40l-14 18h12l-4 16 16-20H62z" fill="#FFC857"/><path d="M94 55h34" stroke="#14110F" stroke-width="3" stroke-linecap="round"/><path d="M122 49l8 6-8 6" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="55" r="26" fill="#FF6B1A" stroke="#14110F" stroke-width="2"/><circle cx="160" cy="55" r="17" fill="none" stroke="#FFC857" stroke-width="7" stroke-dasharray="5 6"/><circle cx="160" cy="55" r="8" fill="#fff"/><path d="M186 55h34" stroke="#14110F" stroke-width="3" stroke-linecap="round"/><path d="M214 49l8 6-8 6" fill="none" stroke="#14110F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="226" y="30" width="72" height="50" rx="12" fill="#fff" stroke="#14110F" stroke-width="2"/><path d="M247 56l11 11 21-24" fill="none" stroke="#FF6B1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="96" r="3" fill="#FFC857"/><circle cx="160" cy="96" r="3" fill="#FFC857"/><circle cx="170" cy="96" r="3" fill="#FFC857"/></svg>'
@@ -628,10 +658,21 @@
     const services = Array.from(document.querySelectorAll('input[name="svc"]:checked')).map(c => c.value);
     if(!name){ flag(nameEl); return problem('Please add your name.', nameEl); }
     if(!num){ flag(numEl); return problem('Please add your phone number.', numEl); }
+    const emailEl = document.getElementById('fEmail'), bizEl = document.getElementById('fBiz');
+    const budgetEl = document.getElementById('fBudget'), timeEl = document.getElementById('fTime'), msgEl = document.getElementById('fMsg');
+    for(const [el, ok, msg] of [
+      [emailEl, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()), 'Please add a valid email address.'],
+      [bizEl, bizEl.value.trim(), 'Please add your business name or website.']
+    ]){ if(!ok){ flag(el); return problem(msg, el); } }
     if(!services.length){
       const c = document.getElementById('chips'); c.classList.add('bad'); setTimeout(function(){ c.classList.remove('bad'); }, 2500);
       return problem('Please pick at least one thing you need.', c);
     }
+    for(const [el, ok, msg] of [
+      [budgetEl, budgetEl.value, 'Please select your budget.'],
+      [timeEl, timeEl.value, 'Please select how soon you need it.'],
+      [msgEl, msgEl.value.trim(), 'Please tell us about your project.']
+    ]){ if(!ok){ flag(el); return problem(msg, el); } }
     const code = document.getElementById('fCode').value;
     const fd = new FormData();
     fd.append('name', name);
@@ -650,7 +691,7 @@
         form.reset(); form.classList.add('done');
         form.scrollIntoView({block:'center', behavior:'smooth'});
       })
-      .catch(function(){ problem('We could not send that. Please try again, or message us on WhatsApp.'); })
+      .catch(function(){ problem('We could not send that. Please try again, or email us.'); })
       .finally(function(){ btn.disabled = false; btn.textContent = 'Send project details'; });
   });
   document.getElementById('againBtn').addEventListener('click', function(){ form.classList.remove('done'); document.getElementById('fName').focus(); });
@@ -763,7 +804,7 @@
   }
   // showcase cards (uses the illustrations defined for the service tabs)
   var P = [
-    {tag:'Live project', title:'HK Tours and Travels', text:'Cab, hotel and flight enquiries for Puttaparthi visitors, with an admin page.', art:'Website', href:'https://bookhktours-maker.github.io/hk-tours-travels/', live:true},
+    {tag:'Recent project', title:'HK Tours and Travels', text:'Cab, hotel and flight enquiries for Puttaparthi visitors, with an admin page.', art:'Website', live:true},
     {tag:'Concept', title:'College website', text:'Admissions, courses, notices and departments in one place.', art:'Large / institutional website'},
     {tag:'Concept', title:'Online store', text:'Catalogue, cart and checkout for a small brand.', art:'Online store'},
     {tag:'Concept', title:'Enquiry follow-up automation', text:'A new enquiry arrives, a reply goes out and the sheet updates by itself.', art:'Automation'},
